@@ -1,0 +1,47 @@
+#!/system/bin/sh
+
+
+GET_ROOT="get_root"
+RESTORE_ROOT="restore_root"
+
+
+function get_root()
+{
+  mount -o remount,rw /system
+  cp /system/usr/data/root/daemonsu /system/xbin/daemonsu
+  cp /system/usr/data/root/su /system/xbin/su
+  cp /system/usr/data/root/Superuser.back /system/priv-app/Superuser.apk
+  chmod 0644 /system/priv-app/Superuser.apk
+  chmod 06755 /system/xbin/su
+  chmod 0755 /system/xbin/daemonsu
+  mount -o remount,ro /system
+  reboot
+}
+
+function restore_root()
+{
+  mount -o remount,rw /system
+  rm /system/xbin/daemonsu
+  rm /system/priv-app/Superuser.apk
+  cp /system/xbin/defaultsu /system/xbin/su
+  chmod 06755 /system/xbin/su
+  mount -o remount,ro /system
+  reboot
+}
+
+echo "begin to configure system."
+
+case "$1" in
+       "$GET_ROOT")
+               echo "system will get root..."
+               get_root 
+               ;;
+       "$RESTORE_ROOT")
+       echo "system will restore root..."
+               restore_root
+               ;;
+       *) 
+               echo "unexpected argument."
+       ;;
+esac
+

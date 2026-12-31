@@ -1,0 +1,19 @@
+Android上很多功能强大的Apk都需要获取ROOT权限才能进行，下面就教大家一个快速获取ROOT权限的方法。
+1.既然是玩开发板，相信大家都是在linux开发的，首先连接开发板到电脑，保证adb可以正常使用。
+
+2.下载附件root.tar和quick_root.tar，解压缩quick_root.tar(终端运行tar xf quick_root.tar)
+
+3.打开终端运行如下命令
+adb remount
+adb push root.tar system/usr/root.tar
+adb push quick_root.sh system/usr/
+adb shell
+接着运行
+root@rk3288:/ # cd system/usr/                                                
+root@rk3288:/system/usr # chmod 777 quick_root.sh                              
+root@rk3288:/system/usr # ./quick_root.sh
+会自动安装和配置相关文件，配置完成后会自动重启，重启后就已经获得ROOT权限了。
+
+4.安装RE资源管理器测试下ROOT是否成功
+1)打开RE资源管理器，进入目录system/app
+2) 点击左上角的 Mount R/W，会弹出Superuser的权限管理窗口(SuperUser超级用户授权工具相信大家都很熟悉了)，选择接受/Grant
